@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Be My Valentine</title>
+    <link rel="stylesheet" href="css/valentine.css" />
+  </head>
+  <body>
+    <div id="valentineQuestion"><b>Benimle Çıkarmısın? güzelim.</b></div>
+    <button class="answerButton" onclick="location.href='thankyou.html'">
+      EVET
+    </button>
+    <button class="answerButton" id="noButton">Hayır(bak pişman olursun)</button>
+    <br />
+    <img src="please.png" height="498px" width="150px" alt="cat asking question" class="responsive" />
+
+    <script>
+      document
+        .getElementById("noButton")
+        .addEventListener("click", function () {
+          var yesButton = document.querySelector(
+            'button[onclick*="thankyou.html"]'
+          );
+          var noButton = document.getElementById("noButton");
+          
+          // Increase Yes button size
+          var currentFontSize = parseInt(
+            window.getComputedStyle(yesButton).fontSize
+          );
+          yesButton.style.fontSize = currentFontSize + 10 + "px";
+          
+          // Decrease No button size
+          var currentNoFontSize = parseInt(
+            window.getComputedStyle(noButton).fontSize
+          );
+          noButton.style.fontSize = currentNoFontSize - 5 + "px";
+        });
+    </script>
+  </body>
+</html>
